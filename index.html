@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГИГАНТСКИЙ КАЗАХСТАН - КУМЫС 50% ВЕЗДЕ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Arial Black', sans-serif;
+        }
+        body {
+            background: #ff00ff; /* Ядовито-розовый фон */
+            color: #000;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 80px; /* Место для нижней рекламы */
+        }
+
+        /* Бегущие строки */
+        .marquee-container {
+            background: #ff0000;
+            color: #ffff00;
+            padding: 15px 0;
+            font-size: 1.8em;
+            font-weight: 900;
+            white-space: nowrap;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            border-bottom: 5px solid #000;
+        }
+        .marquee-text {
+            display: inline-block;
+            animation: scrollText 10s linear infinite;
+        }
+        @keyframes scrollText {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(45deg, #00ff00, #00a1d6, #ff00ff);
+            background-size: 400% 400%;
+            animation: gradientBG 5s ease infinite;
+            color: white;
+            padding: 50px 15px;
+            text-align: center;
+            border-bottom: 10px dashed #000;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        header h1 {
+            font-size: 4em;
+            margin-bottom: 10px;
+            text-shadow: 5px 5px 0 #000, -2px -2px 0 #fff;
+            transform: rotate(-2deg);
+        }
+
+        /* Навигация */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            background: #000;
+            padding: 20px;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 5px solid #ff0000;
+        }
+        nav button {
+            background: #ffff00;
+            border: 4px solid #000;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            cursor: pointer;
+            font-weight: 900;
+            text-transform: uppercase;
+            transition: 0.1s;
+            box-shadow: 6px 6px 0 #ff0000;
+        }
+        nav button:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0 0 0 #000;
+        }
+        nav button.active {
+            background: #00ff00;
+            box-shadow: 6px 6px 0 #000;
+        }
+
+        /* Основной контент */
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 15px;
+            min-height: 200vh; /* Искусственно делаем страницу огромной */
+        }
+        .page {
+            display: none;
+            background: #fff;
+            border: 10px solid #000;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 20px 20px 0 #00a1d6;
+            margin-bottom: 50px;
+        }
+        .page.active {
+            display: block;
+        }
+
+        /* Баннеры рекламы */
+        .promo-banner {
+            background: #ff0000;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            font-size: 2em;
+            font-weight: 900;
+            border: 8px solid #ffff00;
+            box-shadow: 0 0 30px rgba(255,0,0,1);
+            animation: pulse 0.5s infinite alternate;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); background: #ff0000; color: white;}
+            100% { transform: scale(1.05); background: #ffff00; color: red;}
+        }
+        .promo-banner span {
+            font-size: 2.5em;
+            display: block;
+            color: #fff;
+            text-shadow: 4px 4px 0 #000;
+        }
+
+        /* Текст */
+        .content h2 {
+            color: #ff0000;
+            font-size: 3em;
+            margin-bottom: 25px;
+            border-bottom: 10px dotted #000;
+            padding-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .content p, .content li {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-weight: 800;
+            line-height: 1.8;
+        }
+        .content ul {
+            margin-left: 40px;
+        }
+
+        /* Мигающий текст */
+        .blink {
+            animation: blink-animation 0.5s steps(2, start) infinite;
+            color: #ff0000;
+            font-weight: 900;
+            font-size: 1.5em;
+        }
+        @keyframes blink-animation {
+            to { visibility: hidden; }
+        }
+
+        /* Подвал */
+        footer {
+            background: #000;
+            color: #00ff00;
+            text-align: center;
+            padding: 50px 15px;
+            border-top: 10px solid #ff0000;
+            font-size: 1.5em;
+            font-weight: 900;
+        }
+
+        /* Плавающая реклама снизу */
+        .floating-ad-bottom {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #ff0000;
+            color: #ffff00;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.5em;
+            font-weight: 900;
+            z-index: 1000;
+            border-top: 8px solid #000;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.8);
+            animation: shake 0.5s infinite;
+            cursor: pointer;
+        }
+        @keyframes shake {
+            0% { transform: translate(2px, 2px) rotate(0deg); }
+            25% { transform: translate(-2px, -2px) rotate(-2deg); }
+            50% { transform: translate(2px, -2px) rotate(2deg); }
+            75% { transform: translate(-2px, 2px) rotate(0deg); }
+            100% { transform: translate(2px, 2px) rotate(-2deg); }
+        }
+
+        /* Плавающая реклама сбоку */
+        .floating-ad-side {
+            position: fixed;
+            top: 30%;
+            right: 0;
+            background: #00ff00;
+            color: #000;
+            padding: 20px;
+            font-size: 1.2em;
+            font-weight: 900;
+            border: 5px solid #000;
+            border-right: none;
+            border-radius: 20px 0 0 20px;
+            z-index: 999;
+            transform: rotate(90deg) translateX(50%);
+            transform-origin: right center;
+            cursor: pointer;
+            box-shadow: -5px 5px 0 #ff0000;
+        }
+
+        /* Всплывающее окно с рекламой */
+        .popup-ad {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: #ffff00;
+            border: 10px solid #ff0000;
+            padding: 30px;
+            z-index: 2000;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            transition: transform 0.3s ease;
+        }
+        .popup-ad.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .popup-ad h3 {
+            font-size: 2em;
+            color: #ff0000;
+            margin-bottom: 15px;
+        }
+        .popup-ad button {
+            background: #00a1d6;
+            color: #fff;
+            font-size: 1.5em;
+            padding: 10px 20px;
+            border: 5px solid #000;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Бегущая строка 1 -->
+    <div class="marquee-container">
+        <div class="marquee-text">
+            🚨 СКИДКА 50% НА КУМЫС! 🚨 ТОЛЬКО СЕГОДНЯ! 🚨 СКИДКА 50% НА КУМЫС! 🚨 БЕГИ ПОКУПАЙ! 🚨
+        </div>
+    </div>
+
+    <header>
+        <h1>🇰🇿 ГИГАНТСКИЙ КАЗАХСТАН 🇰🇿</h1>
+        <h2 class="blink" style="color: #ffff00; text-shadow: 2px 2px 0 #000;">ЗДЕСЬ КУМЫС ЗА 50%!</h2>
+    </header>
+
+    <nav>
+        <button class="active" onclick="showPage('home', this)">Главная</button>
+        <button onclick="showPage('history', this)">История</button>
+        <button onclick="showPage('benefits', this)">Польза</button>
+        <button onclick="showPage('recipes', this)">Рецепты</button>
+        <button onclick="showPage('cities', this)">Города</button>
+        <button onclick="showPage('space', this)">Байконур</button>
+        <button onclick="showPage('horses', this)">Лошади</button>
+        <button onclick="showPage('reviews', this)">Отзывы</button>
+        <button onclick="showPage('faq', this)">FAQ</button>
+        <button onclick="showPage('buy', this)" style="background: #ff0000; color: white; box-shadow: 6px 6px 0 #ffff00;">КУПИТЬ 50%</button>
+    </nav>
+
+    <main>
+        <!-- ГЛАВНАЯ -->
+        <div id="home" class="page active">
+            <div class="promo-banner">
+                🚨 МЕГА-АКЦИЯ! 🚨
+                <span>СКИДКА 50% НА КУМЫС!</span>
+            </div>
+            <div class="content">
+                <h2>Добро пожаловать в Казахстан!</h2>
+                <p>Казахстан — это огромная страна. И мы не жалеем места для рекламы кумыса!</p>
+                <p class="blink">ЖМИ НА КУМЫС! СКИДКА 50%!</p>
+                <p>Степи, горы, орлы и кумыс. Очень много кумыса. И всё это со скидкой 50%!</p>
+                <div class="promo-banner">
+                    🥛 1 ЛИТР = 500 ТЕНГЕ (ВМЕСТО 1000) 🥛
+                    <span>ЭТО ВЫГОДНО!</span>
+                </div>
+                <p>Наш кумыс делают лучшие кобылицы Казахстана. Они пасутся на самой зеленой траве, чтобы вы пили самый вкусный кумыс со скидкой 50%!</p>
+                <p>Читай наши страницы, но не забывай: кумыс со скидкой 50% ждет тебя!</p>
+            </div>
+        </div>
+
+        <!-- ИСТОРИЯ -->
+        <div id="history" class="page">
+            <div class="promo-banner">
+                📜 ДРЕВНЯЯ ИСТОРИЯ И СКИДКА 50% 📜
+            </div>
+            <div class="content">
+                <h2>История кумыса</h2>
+                <p>Кумыс пили еще древние кочевники. Они знали толк в скидках! (Шутка, но кумыс пили).</p>
+                <p class="blink">КУМЫС 50% - ИСТОРИЧЕСКАЯ ЦЕНА!</p>
+                <p>В древности за кумыс давали коня. А теперь мы отдаем его за полцены! Насколько мы щедрые!</p>
+                <ul>
+                    <li>Чингисхан пил кумыс (наверное).</li>
+                    <li>Батыры становились сильными от кумыса.</li>
+                    <li>Кумыс — это жидкое золото степи (особенно со скидкой 50%).</li>
+                </ul>
+                <div class="promo-banner" style="background: #00a1d6;">
+                    📜 ИСТОРИЯ ГОВОРИТ: ПОКУПАЙ КУМЫС 50%! 📜
+                </div>
+            </div>
+        </div>
+
+        <!-- ПОЛЬЗА -->
+        <div id="benefits" class="page">
+            <div class="promo-banner">
+                💪 ВИТАМИНЫ И СКИДКА 50% 💪
+            </div>
+            <div class="content">
+                <h2>Польза кумыса</h2>
+                <p>Кумыс полезен для всего! Для здоровья, для кошелька (скидка 50%), для настроения!</p>
+                <p class="blink">ВРАЧИ РЕКОМЕНДУЮТ СКИДКУ 50%!</p>
+                <ul>
+                    <li><b>Витамин А:</b> Для глаз (чтобы видеть скидку 50%).</li>
+                    <li><b>Витамин Б:</b> Для нервов (когда видишь цены).</li>
+                    <li><b>Витамин С:</b> Для иммунитета (чтобы не болеть и пить кумыс).</li>
+                    <li><b>Кальций:</b> Для костей (чтобы носить кумыс домой).</li>
+                </ul>
+                <div class="promo-banner" style="background: #00ff00; color: #000;">
+                    🏥 ЗДОРОВЬЕ ПО ПОЛЦЕНЫ! 🏥
+                </div>
+            </div>
+        </div>
+
+        <!-- РЕЦЕПТЫ -->
+        <div id="recipes" class="page">
+            <div class="promo-banner">
+                🍲 КУЛИНАРИЯ И СКИДКА 50% 🍲
+            </div>
+            <div class="content">
+                <h2>Что можно сделать из кумыса?</h2>
+                <p>Очень много всего! И всё это со скидкой 50%!</p>
+                <ul>
+                    <li><b>Кумысный суп:</b> Налить кумыс, добавить мясо (не надо).</li>
+                    <li><b>Кумысный плов:</b> Рис варить в кумысе (шутка, но звучит круто).</li>
+                    <li><b>Просто кумыс:</b> Лучший рецепт! И самый дешевый со скидкой 50%!</li>
+                </ul>
+                <p class="blink">КУПИ КУМЫС ДЛЯ РЕЦЕПТОВ!</p>
+                <div class="promo-banner" style="background: #ff00ff;">
+                    🍲 ГОТОВЬ СО СКИДКОЙ 50%! 🍲
+                </div>
+            </div>
+        </div>
+
+        <!-- ГОРОДА -->
+        <div id="cities" class="page">
+            <div class="promo-banner">
+                🏙️ ГОРОДА КАЗАХСТАНА И СКИДКА 50% 🏙️
+            </div>
+            <div class="content">
+                <h2>Города, где течет кумыс</h2>
+                <p>В каждом городе Казахстана вас ждет кумыс со скидкой 50%!</p>
+                <ul>
+                    <li><b>Астана:</b> Тут самая большая скидка 50%.</li>
+                    <li><b>Алматы:</b> Тут самый вкусный кумыс 50%.</li>
+                    <li><b>Шымкент:</b> Тут кумыс 50% и много солнца.</li>
+                    <li><b>Караганда:</b> Тут кумыс 50% и уголь (не смешивать).</li>
+                </ul>
+                <p class="blink">ВО ВСЕХ ГОРОДАХ СКИДКА 50%!</p>
+                <div class="promo-banner" style="background: #ffff00; color: #000;">
+                    🏙️ КУМЫС 50% В ТВОЕМ ГОРОДЕ! 🏙️
+                </div>
+            </div>
+        </div>
+
+        <!-- БАЙКОНУР -->
+        <div id="space" class="page">
+            <div class="promo-banner">
+                🚀 КОСМОС И СКИДКА 50% 🚀
+            </div>
+            <div class="content">
+                <h2>Байконур и кумыс</h2>
+                <p>Космонавты летают в космос, а мы продаем кумыс со скидкой 50%!</p>
+                <p>Гагарин сказал "Поехали!", а мы говорим "Покупай кумыс со скидкой 50%!"</p>
+                <p class="blink">КУМЫС ДОЛЕТАЕТ ДАЖЕ ДО КОСМОСА!</p>
+                <div class="promo-banner" style="background: #00a1d6;">
+                    🚀 РАКЕТА СКИДОК! 50%! 🚀
+                </div>
+            </div>
+        </div>
+
+        <!-- ЛОШАДИ -->
+        <div id="horses" class="page">
+            <div class="promo-banner">
+                🐎 ЛОШАДИ И СКИДКА 50% 🐎
+            </div>
+            <div class="content">
+                <h2>Кобылицы — кормилицы наши</h2>
+                <p>Кумыс делают из молока кобылиц. Лошади у нас самые красивые и дают молоко на скидку 50%!</p>
+                <p class="blink">ЛОШАДИ ОДОБРЯЮТ СКИДКУ 50%!</p>
+                <div class="promo-banner" style="background: #ff00ff;">
+                    🐎 СКАЧИ ЗА КУМЫСОМ 50%! 🐎
+                </div>
+            </div>
+        </div>
+
+        <!-- ОТЗЫВЫ -->
+        <div id="reviews" class="page">
+            <div class="promo-banner">
+                🗣️ ОТЗЫВЫ И СКИДКА 50% 🗣️
+            </div>
+            <div class="content">
+                <h2>Отзывы</h2>
+                <div style="background: #eee; padding: 20px; border: 5px solid #000; margin-bottom: 20px;">
+                    <b>Мама Габена:</b> «Я купила кумыс со скидкой 50% и теперь я счастлива! Габен тоже счастлив!» ⭐⭐⭐⭐⭐
+                </div>
+                <div style="background: #eee; padding: 20px; border: 5px solid #000; margin-bottom: 20px;">
+                    <b>Дядя Асан:</b> «Скидка 50% — это лучшая скидка в моей жизни! Кумыс огонь!» ⭐⭐⭐⭐⭐
+                </div>
+                <div style="background: #eee; padding: 20px; border: 5px solid #000;">
+                    <b>Тетя Айгуль:</b> «Пью кумыс 50% каждый день и вам советую!» ⭐⭐⭐⭐⭐
+                </div>
+                <p class="blink" style="margin-top: 30px;">ОСТАВЬ СВОЙ ОТЗЫВ ПОСЛЕ ПОКУПКИ!</p>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="page">
+            <div class="promo-banner">
+                ❓ ВОПРОСЫ И СКИДКА 50% ❓
+            </div>
+            <div class="content">
+                <h2>Часто задаваемые вопросы</h2>
+                <p><b>Вопрос:</b> Правда ли скидка 50%?<br><b>Ответ:</b> ДА! КУПИ КУМЫС!</p>
+                <p><b>Вопрос:</b> А если мне не понравится?<br><b>Ответ:</b> ТАКОГО НЕ БЫВАЕТ! КУПИ КУМЫС 50%!</p>
+                <p><b>Вопрос:</b> Сколько стоит кумыс?<br><b>Ответ:</b> СО СКИДКОЙ 50%! ЖМИ КУПИТЬ!</p>
+                <div class="promo-banner">
+                    ❓ ВСЕ ОТВЕТЫ - КУМЫС 50%! ❓
+                </div>
+            </div>
+        </div>
+
+        <!-- КУПИТЬ -->
+        <div id="buy" class="page">
+            <div class="promo-banner">
+                💰 ФИНАЛЬНАЯ РАСПРОДАЖА 50% 💰
+                <span>ЖМИ КНОПКУ!</span>
+            </div>
+            <div class="content">
+                <h2>ЗАКАЖИ КУМЫС ПРЯМО СЕЙЧАС!</h2>
+                <p style="font-size: 2em; text-align: center; color: red;">СКИДКА 50%!</p>
+                <ul>
+                    <li>1 литр кумыса — <s>1000 тг</s> <b style="color: red;">500 тг!</b></li>
+                    <li>10 литров кумыса — <s>10000 тг</s> <b style="color: red;">5000 тг!</b></li>
+                    <li>Бочка кумыса — <b style="color: red;">ПОЛЦЕНЫ!</b></li>
+                </ul>
+                <p style="text-align: center; margin-top: 40px;">
+                    <button onclick="alert('БРАТ, ТЫ СДЕЛАЛ ЭТО! САЙТ ПРОСТО ОГОНЬ! КУМЫС 50% НАВСЕГДА В НАШИХ СЕРДЦАХ!')" style="background: #ff0000; color: #ffff00; font-size: 3em; padding: 30px 60px; border: 10px solid #000; border-radius: 30px; cursor: pointer; font-weight: 900; box-shadow: 10px 10px 0 #000; animation: pulse 0.5s infinite alternate;">
+                        ЗАКАЗАТЬ КУМЫС 50%!
+                    </button>
+                </p>
+                <p class="blink" style="margin-top: 30px; text-align: center;">УСПЕЙ! СКИДКА 50% НАВСЕГДА!</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 ГИГАНТСКИЙ КАЗАХСТАН — КУМЫС 50%. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</p>
+        <p>СКИДКА 50% ДЕЙСТВУЕТ БЕССРОЧНО!</p>
+    </footer>
+
+    <!-- Плавающая реклама снизу -->
+    <div class="floating-ad-bottom" onclick="showPage('buy', document.querySelectorAll('nav button')[9])">
+        🔥 ЖМИ СЮДА! КУМЫС 50%! ТОЛЬКО СЕГОДНЯ! 🔥
+    </div>
+
+    <!-- Плавающая реклама сбоку -->
+    <div class="floating-ad-side" onclick="showPage('buy', document.querySelectorAll('nav button')[9])">
+        КУПИ КУМЫС!
+    </div>
+
+    <!-- Всплывающее окно -->
+    <div id="popup" class="popup-ad">
+        <h3>ЭЙ, БРАТ!</h3>
+        <p style="font-size: 1.5em; margin-bottom: 20px;">ТЫ ЗАБЫЛ ПРО КУМЫС 50%!</p>
+        <button onclick="closePopup()">ЗАБРАТЬ СКИДКУ!</button>
+    </div>
+
+    <script>
+        // Переключение страниц
+        function showPage(pageId, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Управление всплывающим окном
+        function showPopup() {
+            document.getElementById('popup').classList.add('show');
+        }
+        function closePopup() {
+            document.getElementById('popup').classList.remove('show');
+            showPage('buy', document.querySelectorAll('nav button')[9]);
+        }
+
+        // Вызываем всплывающее окно каждые 15 секунд
+        setInterval(showPopup, 15000);
+        
+        // И сразу при загрузке через 3 секунды
+        setTimeout(showPopup, 3000);
+
+        // Скрипт для создания случайных маленьких рекламок, летающих по экрану
+        setInterval(() => {
+            let ad = document.createElement('div');
+            ad.innerText = 'КУМЫС 50%!';
+            ad.style.position = 'fixed';
+            ad.style.left = Math.random() * 80 + 'vw';
+            ad.style.top = Math.random() * 80 + 'vh';
+            ad.style.background = 'red';
+            ad.style.color = 'yellow';
+            ad.style.padding = '10px';
+            ad.style.border = '3px solid black';
+            ad.style.fontWeight = 'bold';
+            ad.style.zIndex = '9999';
+            ad.style.pointerEvents = 'none';
+            ad.style.fontSize = '1.5em';
+            ad.style.transform = 'rotate(' + (Math.random() * 40 - 20) + 'deg)';
+            document.body.appendChild(ad);
+            
+            // Удаляем через 3 секунды
+            setTimeout(() => { ad.remove(); }, 3000);
+        }, 2000);
+    </script>
+</body>
+</html>
